@@ -7,6 +7,8 @@ import Inbox from "./pages/Inbox";
 import Customers from "./pages/Customers";
 import Leads from "./pages/Leads";
 import Products from "./pages/Products";
+import Quotations from "./pages/Quotations";
+import FollowUps from "./pages/FollowUps";
 import Layout from "./components/Layout";
 
 function ProtectedLayout() {
@@ -40,6 +42,10 @@ function App() {
           <Route path="/leads" element={<Leads />} />
 
           <Route path="/products" element={<Products />} />
+
+          <Route path="/quotations" element={<Quotations />} />
+
+          <Route path="/follow-ups" element={<FollowUps />} />
 
         </Route>
 

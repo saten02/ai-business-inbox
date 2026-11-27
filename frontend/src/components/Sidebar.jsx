@@ -41,6 +41,12 @@ function Sidebar({ onNavigate }) {
         <NavLink to="/products" onClick={handleNav}>
           Products
         </NavLink>
+        <NavLink to="/quotations" onClick={handleNav}>
+          Quotations
+        </NavLink>
+        <NavLink to="/follow-ups" onClick={handleNav}>
+          Follow-ups
+        </NavLink>
       </nav>
 
       <button className="logout-btn" onClick={logout}>

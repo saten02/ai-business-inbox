@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import ThemeToggle from "./ThemeToggle";
+import NotificationBell from "./NotificationBell";
 import {
   applyTheme,
   getPreferredTheme,
@@ -77,6 +78,7 @@ function Layout() {
           </div>
 
           <div className="header-actions">
+            <NotificationBell />
             <span className="header-user">{userName}</span>
             <ThemeToggle theme={theme} onToggle={handleThemeToggle} />
           </div>

@@ -8,6 +8,12 @@ const mongoSanitize = require("express-mongo-sanitize");
 const authRoutes = require("./routes/auth.routes");
 const customerRoutes = require("./routes/customer.routes");
 const conversationRoutes = require("./routes/conversation.routes");
+const productRoutes = require("./routes/product.routes");
+const leadRoutes = require("./routes/lead.routes");
+const quotationRoutes = require("./routes/quotation.routes");
+const followUpRoutes = require("./routes/followUp.routes");
+const notificationRoutes = require("./routes/notification.routes");
+const auditRoutes = require("./routes/audit.routes");
 
 const app = express();
 
@@ -75,11 +81,40 @@ const aiLimiter = rateLimit({
   },
 });
 
+const apiLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 300,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: "Too many requests. Please try again later.",
+  },
+});
+
 // Auth
 app.use("/api/auth", authLimiter, authRoutes);
 
 // Customers
-app.use("/api/customers", customerRoutes);
+app.use("/api/customers", apiLimiter, customerRoutes);
+
+// Products
+app.use("/api/products", apiLimiter, productRoutes);
+
+// Leads
+app.use("/api/leads", apiLimiter, leadRoutes);
+
+// Quotations
+app.use("/api/quotations", apiLimiter, quotationRoutes);
+
+// Follow-ups
+app.use("/api/follow-ups", apiLimiter, followUpRoutes);
+
+// Notifications
+app.use("/api/notifications", apiLimiter, notificationRoutes);
+
+// Audit logs
+app.use("/api/audit-logs", apiLimiter, auditRoutes);
 
 // Conversations (AI endpoints are under this router)
 app.use(
